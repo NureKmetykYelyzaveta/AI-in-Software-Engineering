@@ -1,0 +1,20 @@
+Functional Requirement,User Story / Acceptance Criteria,Component / API,Future Test
+FR-01,"US-01: AC-01-01, AC-01-02","service, database / POST /issues",test_create_issue_with_explicit_and_default_values
+FR-01,"US-01: AC-01-03, AC-01-04, AC-01-05",schemas / POST /issues,test_create_issue_text_boundaries
+FR-01,"US-01: AC-01-06, AC-01-07",schemas / POST /issues,test_create_issue_rejects_invalid_and_forbidden_fields
+FR-02,"US-02: AC-02-01, AC-02-02, AC-02-07","service, database / GET /issues; GET /issues/{id}",test_retrieve_issues_and_handle_missing_issue
+FR-02,"US-02: AC-02-03, AC-02-04, AC-02-05, AC-02-06","service, database / GET /issues",test_filter_issues_by_status_and_priority
+FR-02,US-02: AC-02-08,database / GET /issues,test_issue_order_is_stable_with_equal_timestamps
+FR-03,"US-03: AC-03-01, AC-03-02, AC-03-03","schemas, service, database / PATCH /issues/{id}",test_patch_issue_updates_only_provided_fields
+FR-03,"US-03: AC-03-04, AC-03-07, AC-03-09","schemas, service, database / PATCH /issues/{id}",test_patch_issue_rejects_invalid_changes_atomically
+FR-03,"US-03: AC-03-05, AC-03-06, AC-03-08","schemas, service / PATCH /issues/{id}",test_patch_issue_rejects_disallowed_operations
+FR-04,"US-04: AC-04-01, AC-04-02, AC-04-03, AC-04-04, AC-04-05, AC-04-06","service, database / PATCH /issues/{id}/status",test_issue_status_transition_matrix
+FR-04,US-04: AC-04-07,schemas / PATCH /issues/{id}/status,test_reject_unknown_issue_status
+FR-05,"US-05: AC-05-01, AC-05-02, AC-05-03","service, database / GET /users; PATCH /issues/{id}",test_assign_reassign_and_unassign_issue
+FR-05,"US-05: AC-05-04, AC-05-05","schemas, service / PATCH /issues/{id}",test_reject_invalid_or_closed_issue_assignment
+FR-06,"US-06: AC-06-01, AC-06-02, AC-06-08","service, database / POST /issues/{id}/comments; GET /issues/{id}/comments",test_create_and_list_issue_comments
+FR-06,US-06: AC-06-03,"service, database / POST /issues/{id}/comments",test_add_comment_to_closed_issue
+FR-06,"US-06: AC-06-04, AC-06-05, AC-06-06, AC-06-07, AC-06-09","schemas, service / POST /issues/{id}/comments; GET /issues/{id}/comments",test_comment_validation_and_missing_issue
+FR-07,US-07: AC-07-01,database / GET /health; GET /users; GET /issues/{id}; GET /issues/{id}/comments,test_data_persists_after_restart
+FR-07,"US-07: AC-07-02, AC-07-03","schemas, service, database / POST /issues; PATCH /issues/{id}; GET /issues/{id}",test_rejected_changes_do_not_persist
+FR-07,US-07: AC-07-04,"schemas, service / GET /issues",test_reject_invalid_issue_filters

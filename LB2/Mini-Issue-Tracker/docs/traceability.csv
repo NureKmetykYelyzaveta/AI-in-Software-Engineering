@@ -1,0 +1,50 @@
+FR,US,AC,Компонент / API,Сценарії ЛР2,Фактичні тести pytest,Покриття,Уточнення
+FR-01,US-01,AC-01-01,"service, database / POST /issues",T01,tests/test_issues.py::test_t03_read | tests/test_issues.py::test_t01_minimal,Часткове,UTC і статус перевірено лише для мінімального запиту
+FR-01,US-01,AC-01-02,"service, database / POST /issues",T01,tests/test_issues.py::test_t01_minimal,Пряме,
+FR-01,US-01,AC-01-03,schemas / POST /issues,T02,tests/test_issues.py::test_t02_trim,Пряме,
+FR-01,US-01,AC-01-04,schemas / POST /issues,T02,tests/test_issues.py::test_t02_trim | tests/test_issues.py::test_request_errors,Часткове,Для відсутньої назви перевірено 422 без повторного читання
+FR-01,US-01,AC-01-05,schemas / POST /issues,T02,tests/test_issues.py::test_t03_read | tests/test_issues.py::test_rejected_create,Пряме,
+FR-01,US-01,AC-01-06,schemas / POST /issues,T01,tests/test_issues.py::test_rejected_create,Пряме,
+FR-01,US-01,AC-01-07,schemas / POST /issues,T01,tests/test_issues.py::test_rejected_create,Пряме,
+FR-02,US-02,AC-02-01,"service, database / GET /issues; GET /issues/{id}",T03,tests/test_issues.py::test_t03_read | tests/test_issues.py::test_order_with_ties,Пряме,
+FR-02,US-02,AC-02-02,"service, database / GET /issues; GET /issues/{id}",T03,tests/test_issues.py::test_t03_read,Пряме,
+FR-02,US-02,AC-02-03,"service, database / GET /issues",T04,tests/test_issues.py::test_t04_status,Пряме,
+FR-02,US-02,AC-02-04,"service, database / GET /issues",T05,tests/test_issues.py::test_t05_priority,Пряме,
+FR-02,US-02,AC-02-05,"service, database / GET /issues",T06,tests/test_issues.py::test_t06_intersection,Пряме,
+FR-02,US-02,AC-02-06,"service, database / GET /issues",T04,tests/test_issues.py::test_t04_status,Пряме,
+FR-02,US-02,AC-02-07,"service, database / GET /issues; GET /issues/{id}",T03,tests/test_issues.py::test_t03_read,Пряме,
+FR-02,US-02,AC-02-08,database / GET /issues,"T03, T05",tests/test_issues.py::test_order_with_ties | tests/test_issues.py::test_t05_priority,Пряме,
+FR-03,US-03,AC-03-01,"schemas, service, database / PATCH /issues/{id}",T07,tests/test_issues.py::test_t07_partial,Часткове,Зміна назви без призначеного виконавця
+FR-03,US-03,AC-03-02,"schemas, service, database / PATCH /issues/{id}",T07,tests/test_issues.py::test_t07_partial,Часткове,"Перевірки полів на OPEN, немає пари опис і high на IN_PROGRESS"
+FR-03,US-03,AC-03-03,"schemas, service, database / PATCH /issues/{id}",T07,tests/test_issues.py::test_t07_partial,Часткове,Опис очищено разом зі зміною пріоритету
+FR-03,US-03,AC-03-04,"schemas, service, database / PATCH /issues/{id}","T07, T14",tests/test_issues.py::test_t14_invalid_patch,Пряме,
+FR-03,US-03,AC-03-05,"schemas, service / PATCH /issues/{id}",T07,tests/test_issues.py::test_closed,Часткове,Повтор назви замість нової назви
+FR-03,US-03,AC-03-06,"schemas, service / PATCH /issues/{id}",T14,tests/test_issues.py::test_t14_invalid_patch,Пряме,
+FR-03,US-03,AC-03-07,"schemas, service, database / PATCH /issues/{id}",T07,tests/test_issues.py::test_t07_null,Пряме,
+FR-03,US-03,AC-03-08,"schemas, service / PATCH /issues/{id}",T14,tests/test_issues.py::test_t14_invalid_patch | tests/test_issues.py::test_patch_precedence,Часткове,Пропуск і null перевірено для відсутньої заявки
+FR-03,US-03,AC-03-09,"schemas, service, database / PATCH /issues/{id}",T14,tests/test_issues.py::test_t14_invalid_patch,Пряме,
+FR-04,US-04,AC-04-01,"service, database / PATCH /issues/{id}/status",T09,tests/test_issues.py::test_t09_t10_transitions,Пряме,
+FR-04,US-04,AC-04-02,"service, database / PATCH /issues/{id}/status",T09,tests/test_issues.py::test_t09_t10_transitions,Пряме,
+FR-04,US-04,AC-04-03,"service, database / PATCH /issues/{id}/status",T09,tests/test_issues.py::test_t09_t10_transitions,Пряме,
+FR-04,US-04,AC-04-04,"service, database / PATCH /issues/{id}/status",T09,tests/test_issues.py::test_t09_t10_transitions,Пряме,
+FR-04,US-04,AC-04-05,"service, database / PATCH /issues/{id}/status",T10,tests/test_issues.py::test_t09_t10_transitions,Пряме,
+FR-04,US-04,AC-04-06,"service, database / PATCH /issues/{id}/status",T10,tests/test_issues.py::test_t09_t10_transitions,Пряме,
+FR-04,US-04,AC-04-07,schemas / PATCH /issues/{id}/status,T09,tests/test_issues.py::test_patch_precedence,Часткове,"NEW перевірено для відсутньої заявки, немає звірки OPEN"
+FR-05,US-05,AC-05-01,"service, database / GET /users; PATCH /issues/{id}",T08,tests/test_issues.py::test_t08_assignment | tests/test_core.py::test_routes,Пряме,
+FR-05,US-05,AC-05-02,"service, database / GET /users; PATCH /issues/{id}",T08,tests/test_issues.py::test_t08_assignment,Пряме,
+FR-05,US-05,AC-05-03,"service, database / GET /users; PATCH /issues/{id}",T08,tests/test_issues.py::test_t08_assignment,Пряме,
+FR-05,US-05,AC-05-04,"schemas, service / PATCH /issues/{id}",T08,tests/test_issues.py::test_t08_assignment,Пряме,
+FR-05,US-05,AC-05-05,"schemas, service / PATCH /issues/{id}",T08,tests/test_issues.py::test_closed,Пряме,
+FR-06,US-06,AC-06-01,"service, database / POST /issues/{id}/comments; GET /issues/{id}/comments",T11,tests/test_comments.py::test_t11_comment,Пряме,
+FR-06,US-06,AC-06-02,"service, database / POST /issues/{id}/comments; GET /issues/{id}/comments",T11,tests/test_comments.py::test_order_and_isolation,Пряме,
+FR-06,US-06,AC-06-03,"service, database / POST /issues/{id}/comments",T12,tests/test_comments.py::test_t12_closed_restart,Пряме,
+FR-06,US-06,AC-06-04,"schemas, service / POST /issues/{id}/comments; GET /issues/{id}/comments",T11,tests/test_comments.py::test_t11_comment,Пряме,
+FR-06,US-06,AC-06-05,"schemas, service / POST /issues/{id}/comments; GET /issues/{id}/comments",T11,tests/test_comments.py::test_t11_rejected,Пряме,
+FR-06,US-06,AC-06-06,"schemas, service / POST /issues/{id}/comments; GET /issues/{id}/comments",T11,tests/test_comments.py::test_t11_rejected,Пряме,
+FR-06,US-06,AC-06-07,"schemas, service / POST /issues/{id}/comments; GET /issues/{id}/comments",T12,tests/test_comments.py::test_t12_missing,Часткове,Немає прямої перевірки відсутності запису після 404
+FR-06,US-06,AC-06-08,"service, database / POST /issues/{id}/comments; GET /issues/{id}/comments",T11,tests/test_comments.py::test_t11_comment,Пряме,
+FR-06,US-06,AC-06-09,"schemas, service / POST /issues/{id}/comments; GET /issues/{id}/comments",T11,tests/test_comments.py::test_t11_rejected,Пряме,
+FR-07,US-07,AC-07-01,database / GET /health; GET /users; GET /issues/{id}; GET /issues/{id}/comments,"T13, T12",tests/test_issues.py::test_t13_restart | tests/test_comments.py::test_t12_closed_restart | tests/test_core.py::test_restart,Пряме,
+FR-07,US-07,AC-07-02,"schemas, service, database / POST /issues; PATCH /issues/{id}; GET /issues/{id}",T02,tests/test_issues.py::test_t02_trim,Пряме,
+FR-07,US-07,AC-07-03,"schemas, service, database / POST /issues; PATCH /issues/{id}; GET /issues/{id}",T07,tests/test_issues.py::test_patch_atomicity,Пряме,
+FR-07,US-07,AC-07-04,"schemas, service / GET /issues","T04, T05",tests/test_issues.py::test_invalid_filters,Пряме,
