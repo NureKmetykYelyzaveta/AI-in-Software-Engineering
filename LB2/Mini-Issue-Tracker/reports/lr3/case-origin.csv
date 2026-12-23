@@ -90,8 +90,8 @@ tests/test_lr3_ai.py::test_priority_and_unknown_assignee,AI без правок
 tests/test_lr3_ai.py::test_rename_assigned,AI без правок
 tests/test_lr3_ai.py::test_rename_closed,AI без правок
 tests/test_lr3_ai.py::test_unknown_status_on_open,AI без правок
-tests/test_lr3_patch.py::test_patch_without_object_preserves_existing_issue[json-null],"Codex, додатковий сценарій AC-03-08"
-tests/test_lr3_patch.py::test_patch_without_object_preserves_existing_issue[no-body],"Codex, додатковий сценарій AC-03-08"
+tests/test_lr3_patch.py::test_patch_without_object_preserves_existing_issue[json-null],"AC-03-08 — формулювання Кметик Є. Р., реалізація Codex на основі попереднього AI-тесту"
+tests/test_lr3_patch.py::test_patch_without_object_preserves_existing_issue[no-body],"AC-03-08 — формулювання Кметик Є. Р., реалізація Codex на основі попереднього AI-тесту"
 tests/test_schemas.py::test_invalid[CommentCreate-data13],T0
 tests/test_schemas.py::test_invalid[CommentCreate-data14],T0
 tests/test_schemas.py::test_invalid[CommentCreate-data15],T0

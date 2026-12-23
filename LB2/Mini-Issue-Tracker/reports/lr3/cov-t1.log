@@ -34,5 +34,5 @@ app/service.py       55      2     24      2    95%   47, 75
 -------------------------------------------------------------
 TOTAL               278      3     66      2    99%
 Coverage JSON written to file reports/lr3/coverage-t1.json
-======================== 116 passed, 1 warning in 8.51s ========================
+======================= 116 passed, 1 warning in 13.02s ========================
 exit=0

@@ -7,5 +7,5 @@ python -m pytest -q
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-116 passed, 1 warning in 6.02s
+116 passed, 1 warning in 5.20s
 exit=0

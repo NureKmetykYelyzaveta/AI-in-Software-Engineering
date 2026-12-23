@@ -21,7 +21,7 @@ FR-03,US-03,AC-03-04,"schemas, service, database / PATCH /issues/{id}","T07, T14
 FR-03,US-03,AC-03-05,"schemas, service / PATCH /issues/{id}",T07,tests/test_issues.py::test_closed | tests/test_lr3_ai.py::test_rename_closed,Пряме,ЛР3 · первинний пакет AI. Див. reports/lr3/oracles.md
 FR-03,US-03,AC-03-06,"schemas, service / PATCH /issues/{id}",T14,tests/test_issues.py::test_t14_invalid_patch,Пряме,
 FR-03,US-03,AC-03-07,"schemas, service, database / PATCH /issues/{id}",T07,tests/test_issues.py::test_t07_null,Пряме,
-FR-03,US-03,AC-03-08,"schemas, service / PATCH /issues/{id}",T14,tests/test_issues.py::test_t14_invalid_patch | tests/test_issues.py::test_patch_precedence | tests/test_lr3_patch.py::test_patch_without_object_preserves_existing_issue,Пряме,"T0 перевіряє {}. Доповнення Codex для OPEN без тіла та з JSON null, 422 і повторний GET."
+FR-03,US-03,AC-03-08,"schemas, service / PATCH /issues/{id}",T14,tests/test_issues.py::test_t14_invalid_patch | tests/test_issues.py::test_patch_precedence | tests/test_lr3_patch.py::test_patch_without_object_preserves_existing_issue,Пряме,"T0 перевіряє {}. Сценарій Кметик Є. Р., код Codex. OPEN із назвою, описом та high. Без тіла і JSON null дають 422, GET незмінний."
 FR-03,US-03,AC-03-09,"schemas, service, database / PATCH /issues/{id}",T14,tests/test_issues.py::test_t14_invalid_patch,Пряме,
 FR-04,US-04,AC-04-01,"service, database / PATCH /issues/{id}/status",T09,tests/test_issues.py::test_t09_t10_transitions,Пряме,
 FR-04,US-04,AC-04-02,"service, database / PATCH /issues/{id}/status",T09,tests/test_issues.py::test_t09_t10_transitions,Пряме,

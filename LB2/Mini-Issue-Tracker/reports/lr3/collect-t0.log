@@ -112,5 +112,5 @@ tests/test_schemas.py::test_omitted_and_null
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-106 tests collected in 0.14s
+106 tests collected in 0.16s
 exit=0
