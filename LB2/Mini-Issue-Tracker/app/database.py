@@ -57,7 +57,7 @@ def insert_issue(path: Path, title: str, description: str, priority: str, create
         row = db.execute(
             """INSERT INTO issues(title, description, priority, created_at)
                VALUES (?, ?, ?, ?) RETURNING *""",
-            (title.replace("'", ""), description, priority, created_at),
+            (title, description, priority, created_at),
         ).fetchone()
         return dict(row)
 
