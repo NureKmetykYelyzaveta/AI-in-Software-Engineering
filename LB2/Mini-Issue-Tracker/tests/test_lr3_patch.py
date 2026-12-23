@@ -1,4 +1,4 @@
-"""AC-03-08. Формулювання сценарію — Кметик Єлизавета, реалізація — Codex."""
+"""AC-03-08. Сценарій за допомогою ChatGPT, реалізація — Codex."""
 
 import pytest
 
@@ -19,6 +19,9 @@ def test_patch_without_object_preserves_existing_issue(client, body):
     assert before.json().items() >= fields.items()
 
     response = client.patch(url, content=body, headers={"Content-Type": "application/json"})
+    assert response.request.content == body
+    assert response.request.headers["content-length"] == str(len(body))
+    assert response.request.headers["content-type"] == "application/json"
     assert response.status_code == 422
     assert response.json()["detail"][0]["type"] in {"missing", "null_not_allowed", "invalid_type"}
 
