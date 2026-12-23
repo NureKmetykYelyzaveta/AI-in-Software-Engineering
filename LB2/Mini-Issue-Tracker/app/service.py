@@ -36,7 +36,7 @@ class InvalidTransition(Exception):
 TRANSITIONS = {
     "OPEN": {"IN_PROGRESS", "CLOSED"},
     "IN_PROGRESS": {"CLOSED"},
-    "CLOSED": {"OPEN"},
+    "CLOSED": set(),
 }
 
 
