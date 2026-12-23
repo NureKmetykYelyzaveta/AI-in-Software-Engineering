@@ -1,0 +1,13 @@
+diff --git a/LB2/Mini-Issue-Tracker/app/database.py b/LB2/Mini-Issue-Tracker/app/database.py
+index 3655646..a60e2cb 100644
+--- a/LB2/Mini-Issue-Tracker/app/database.py
++++ b/LB2/Mini-Issue-Tracker/app/database.py
+@@ -57,7 +57,7 @@ def insert_issue(path: Path, title: str, description: str, priority: str, create
+         row = db.execute(
+             """INSERT INTO issues(title, description, priority, created_at)
+                VALUES (?, ?, ?, ?) RETURNING *""",
+-            (title.replace("'", ""), description, priority, created_at),
++            (title, description, priority, created_at),
+         ).fetchone()
+         return dict(row)
+ 

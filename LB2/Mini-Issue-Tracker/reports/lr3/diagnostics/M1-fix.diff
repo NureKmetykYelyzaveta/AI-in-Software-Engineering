@@ -1,0 +1,13 @@
+diff --git a/LB2/Mini-Issue-Tracker/app/service.py b/LB2/Mini-Issue-Tracker/app/service.py
+index 233471a..4dfffa8 100644
+--- a/LB2/Mini-Issue-Tracker/app/service.py
++++ b/LB2/Mini-Issue-Tracker/app/service.py
+@@ -36,7 +36,7 @@ class InvalidTransition(Exception):
+ TRANSITIONS = {
+     "OPEN": {"IN_PROGRESS", "CLOSED"},
+     "IN_PROGRESS": {"CLOSED"},
+-    "CLOSED": {"OPEN"},
++    "CLOSED": set(),
+ }
+ 
+ 

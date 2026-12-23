@@ -1,0 +1,5 @@
+["POST", "/issues", {"title": "Заявка", "description": "Опис"}, 201, {"id": 1, "title": "Заявка", "description": "Опис", "status": "OPEN", "priority": "medium", "assignee_id": null, "created_at": "2026-12-23T19:03:24.098635Z"}]
+["PATCH", "/issues/1/status", {"status": "CLOSED"}, 200, {"id": 1, "title": "Заявка", "description": "Опис", "status": "CLOSED", "priority": "medium", "assignee_id": null, "created_at": "2026-12-23T19:03:24.098635Z"}]
+["GET", "/issues/1", null, 200, {"id": 1, "title": "Заявка", "description": "Опис", "status": "CLOSED", "priority": "medium", "assignee_id": null, "created_at": "2026-12-23T19:03:24.098635Z"}]
+["PATCH", "/issues/1/status", {"status": "OPEN"}, 409, {"detail": [{"type": "invalid_status_transition", "loc": ["body", "status"], "msg": "Такий перехід між статусами заборонено."}]}]
+["GET", "/issues/1", null, 200, {"id": 1, "title": "Заявка", "description": "Опис", "status": "CLOSED", "priority": "medium", "assignee_id": null, "created_at": "2026-12-23T19:03:24.098635Z"}]

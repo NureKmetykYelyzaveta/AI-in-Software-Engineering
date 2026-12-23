@@ -1,0 +1,8 @@
+code=dac4db33d90b052f408cd3919ed33d6c7c080fb5 tests=d5756bb5c38b203c9238c05e006bcbae3a37bee2 tests_tree=cda9ddd681b349c29f0e72a232221e8c7705a825
+python -m bandit -r app -f json -o reports/lr3/bandit-m3.json
+exit=0
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: reports/lr3/bandit-m3.json

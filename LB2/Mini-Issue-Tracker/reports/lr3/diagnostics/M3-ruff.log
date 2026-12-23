@@ -1,0 +1,4 @@
+code=648d933dcc86fb9126aa4ca5ba8bca333f5db573 tests=d5756bb5c38b203c9238c05e006bcbae3a37bee2 tests_tree=cda9ddd681b349c29f0e72a232221e8c7705a825
+python -m ruff check app tests
+exit=0
+All checks passed!

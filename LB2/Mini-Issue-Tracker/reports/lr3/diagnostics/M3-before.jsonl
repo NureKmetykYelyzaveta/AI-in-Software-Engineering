@@ -1,0 +1,4 @@
+["POST", "/issues", {"title": "Save button", "priority": "high", "description": "Опис"}, 201, {"id": 1, "title": "Save button", "description": "Опис", "status": "OPEN", "priority": "high", "assignee_id": null, "created_at": "2026-12-23T19:03:37.609273Z"}]
+["GET", "/issues/1", null, 200, {"id": 1, "title": "Save button", "description": "Опис", "status": "OPEN", "priority": "high", "assignee_id": null, "created_at": "2026-12-23T19:03:37.609273Z"}]
+["POST", "/issues", {"title": "O'Brien", "priority": "high", "description": "Опис"}, 201, {"id": 2, "title": "OBrien", "description": "Опис", "status": "OPEN", "priority": "high", "assignee_id": null, "created_at": "2026-12-23T19:03:37.618611Z"}]
+["GET", "/issues/2", null, 200, {"id": 2, "title": "OBrien", "description": "Опис", "status": "OPEN", "priority": "high", "assignee_id": null, "created_at": "2026-12-23T19:03:37.618611Z"}]
