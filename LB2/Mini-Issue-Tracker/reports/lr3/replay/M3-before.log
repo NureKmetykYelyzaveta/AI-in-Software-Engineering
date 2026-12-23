@@ -1,0 +1,29 @@
+dac4db33d90b052f408cd3919ed33d6c7c080fb5 T1=d5756bb5c38b203c9238c05e006bcbae3a37bee2
+python -B -m pytest -q --tb=short -p no:cacheprovider tests/test_issues.py::test_t03_read tests/test_lr3_ai.py::test_explicit_high
+exit=1
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+________________________________ test_t03_read _________________________________
+tests/test_issues.py:47: in test_t03_read
+    assert first.items() >= payload.items()
+E   assert dict_items([(...02.861534Z')]) >= dict_items([(...ty', 'high')])
+E
+E     Extra items in the right set:
+E     ('title', "O'Brien")
+______________________________ test_explicit_high ______________________________
+tests/test_lr3_ai.py:43: in test_explicit_high
+    assert item.items() >= (payload | {"status": "OPEN", "assignee_id": None}).items()
+E   assert dict_items([(...02.982929Z')]) >= dict_items([(...e_id', None)])
+E
+E     Extra items in the right set:
+E     ('title', "O'Brien")
+=============================== warnings summary ===============================
+../../../../..<work>/env/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <work>/env/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_issues.py::test_t03_read - assert dict_items([(...02.861534...
+FAILED tests/test_lr3_ai.py::test_explicit_high - assert dict_items([(...02.9...
+2 failed, 1 warning in 0.35s

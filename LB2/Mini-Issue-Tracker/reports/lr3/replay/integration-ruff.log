@@ -1,0 +1,4 @@
+5d1f040b3faf65483c74c2b0e1e4d3856b73ba9a T1=d5756bb5c38b203c9238c05e006bcbae3a37bee2
+python -B -m ruff check app tests
+exit=0
+All checks passed!
