@@ -1,8 +1,6 @@
-python -m pytest --cov=app --cov-branch --cov-report=term-missing --cov-report=json:reports/lr3/coverage-t1.json
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
-cachedir: <workspace>/cache-t1
-rootdir: .
+rootdir: <work>/repo/LB2/Mini-Issue-Tracker
 plugins: anyio-4.16.0, cov-7.1.0
 collected 116 items
 
@@ -15,8 +13,8 @@ tests/test_lr3_patch.py ..                                               [ 80%]
 tests/test_schemas.py .......................                            [100%]
 
 =============================== warnings summary ===============================
-../../../lr3env/lib/python3.12/site-packages/fastapi/testclient.py:1
-  <venv>/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+<venv>/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <work>/env/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
@@ -34,5 +32,4 @@ app/service.py       55      2     24      2    95%   47, 75
 -------------------------------------------------------------
 TOTAL               278      3     66      2    99%
 Coverage JSON written to file reports/lr3/coverage-t1.json
-======================= 116 passed, 1 warning in 13.02s ========================
-exit=0
+======================== 116 passed, 1 warning in 5.96s ========================

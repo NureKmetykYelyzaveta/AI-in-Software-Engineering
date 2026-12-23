@@ -1,2 +1,1 @@
-tmp_path/test.db 93 distinct inodes 93
-data/app.db absent
+93 distinct temporary test.db files (unique inodes), 23 schema cases, data/app.db absent

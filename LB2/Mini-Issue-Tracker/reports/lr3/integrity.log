@@ -1,4 +1,4 @@
-T1=62be4110751786d76946368493658998a586d792
+T1=d5756bb5c38b203c9238c05e006bcbae3a37bee2
 R0=3bfde3ca64a4fb31082902ce1f0801cb27b3a6d4
 ba75a2dd8e710b033b6fb0f400ba6bbc2bdbe694
 ba75a2dd8e710b033b6fb0f400ba6bbc2bdbe694
@@ -11,3 +11,5 @@ tests/test_core.py identical
 tests/test_issues.py identical
 tests/test_schemas.py identical
 reports/lr3/t-ai-draft.txt: OK
+tests/test_lr3_ai.py identical to ec44bd0
+49 AC matched to collected tests

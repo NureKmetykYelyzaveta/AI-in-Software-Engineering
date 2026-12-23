@@ -1,3 +1,1 @@
-python -m ruff check app tests
 All checks passed!
-exit=0
