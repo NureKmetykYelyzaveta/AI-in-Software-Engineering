@@ -1,0 +1,12 @@
+M2-T0 code=f2a4db67c03c3a07314815151f9ade22b90ded27 app=fa764d32b9b13aa77778f53bea2530c50112b531 tests_commit=3bfde3ca64a4fb31082902ce1f0801cb27b3a6d4 tests_tree=2eb04eb461fe2e0a11ff5d6da99db52d3978be99
+python -B -m pytest -q --tb=short -p no:cacheprovider --basetemp=<tmp>/db
+exit=0 distinct_temp_db=83 app_and_tests_unchanged=True
+........................................................................ [ 67%]
+..................................                                       [100%]
+=============================== warnings summary ===============================
+../../../..<venv>/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <venv>/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+106 passed, 1 warning in 2.41s

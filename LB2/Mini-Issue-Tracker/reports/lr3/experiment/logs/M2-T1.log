@@ -1,0 +1,24 @@
+M2-T1 code=f2a4db67c03c3a07314815151f9ade22b90ded27 app=fa764d32b9b13aa77778f53bea2530c50112b531 tests_commit=d5756bb5c38b203c9238c05e006bcbae3a37bee2 tests_tree=cda9ddd681b349c29f0e72a232221e8c7705a825
+python -B -m pytest -q --tb=short -p no:cacheprovider --basetemp=<tmp>/db
+exit=1 distinct_temp_db=93 app_and_tests_unchanged=True
+........................................................................ [ 62%]
+.................F..........................                             [100%]
+=================================== FAILURES ===================================
+______________________ test_priority_and_unknown_assignee ______________________
+tests/test_lr3_ai.py:99: in test_priority_and_unknown_assignee
+    assert read_issue(client, url) == before
+E   AssertionError: assert {'id': 1, 'ti...: 'OPEN', ...} == {'id': 1, 'ti...: 'OPEN', ...}
+E
+E     Omitting 6 identical items, use -vv to show
+E     Differing items:
+E     {'priority': 'high'} != {'priority': 'medium'}
+E     Use -v to get more diff
+=============================== warnings summary ===============================
+../../../..<venv>/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <venv>/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_lr3_ai.py::test_priority_and_unknown_assignee - AssertionEr...
+1 failed, 115 passed, 1 warning in 2.87s
