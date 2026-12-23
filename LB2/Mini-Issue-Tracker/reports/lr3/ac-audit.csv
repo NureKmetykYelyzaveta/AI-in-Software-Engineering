@@ -1,0 +1,50 @@
+AC,Передумова,Дія,Оракул ЛР1,Перевірки T1,Результат повного запуску
+AC-01-01,"Є назва, опис і high",Створюю заявку,"Отримую ці дані, OPEN, системний id і серверний час UTC.",tests/test_issues.py::test_t03_read | tests/test_issues.py::test_t01_minimal | tests/test_lr3_ai.py::test_explicit_high,PASS
+AC-01-02,Є лише коректна назва,Створюю заявку,"Отримую OPEN, medium, порожній опис і assignee_id = null.",tests/test_issues.py::test_t01_minimal,PASS
+AC-01-03,Після очищення назва має 3 або 120 символів,Створюю заявку,Збережено очищену назву.,tests/test_issues.py::test_t02_trim,PASS
+AC-01-04,Назви немає або після очищення довжина менша за 3 або більша за 120,Створюю заявку,"Помилка назви, запису немає.",tests/test_issues.py::test_t02_trim | tests/test_issues.py::test_request_errors,PASS
+AC-01-05,Опис має 2000 або 2001 символ,Створюю заявку,"2000 прийнято, 2001 відхилено.",tests/test_issues.py::test_t03_read | tests/test_issues.py::test_rejected_create,PASS
+AC-01-06,Пріоритет urgent або HIGH,Створюю заявку,"Помилка пріоритету, запису немає.",tests/test_issues.py::test_rejected_create,PASS
+AC-01-07,Є коректна назва,"Додаю id, created_at, status або assignee_id при створенні","Запит відхилено, запису немає.",tests/test_issues.py::test_rejected_create,PASS
+AC-02-01,Заявки створені в різний час,Запитую список без фільтрів,Усі записи від найстарішого до найновішого.,tests/test_issues.py::test_t03_read | tests/test_issues.py::test_order_with_ties,PASS
+AC-02-02,Заявка існує,Запитую її за id,Отримую актуальні дані саме цієї заявки.,tests/test_issues.py::test_t03_read | tests/test_lr3_ai.py::test_explicit_high,PASS
+AC-02-03,Є різні статуси і пріоритети,Фільтрую лише за OPEN,Усі й лише OPEN незалежно від пріоритету.,tests/test_issues.py::test_t04_status,PASS
+AC-02-04,Є різні статуси і пріоритети,Фільтрую лише за high,Усі й лише high незалежно від статусу.,tests/test_issues.py::test_t05_priority,PASS
+AC-02-05,"Є OPEN/high, OPEN/low та IN_PROGRESS/high",Задаю OPEN і high,Отримую тільки OPEN/high.,tests/test_issues.py::test_t06_intersection,PASS
+AC-02-06,Коректні фільтри не мають збігів,Запитую список,Успішний порожній список.,tests/test_issues.py::test_t04_status,PASS
+AC-02-07,Заявки немає,Запитую її за коректним id,Повідомлення про відсутність заявки.,tests/test_issues.py::test_t03_read,PASS
+AC-02-08,Записи 5 і 6 мають однаковий час,Повторюю запит і фільтрую зі збереженням обох,5 завжди передує 6.,tests/test_issues.py::test_order_with_ties | tests/test_issues.py::test_t05_priority,PASS
+AC-03-01,"OPEN з описом, medium і виконавцем",Передаю лише нову назву,"Змінено тільки назву, зокрема виконавець збережений.",tests/test_issues.py::test_t07_partial | tests/test_lr3_ai.py::test_rename_assigned,PASS
+AC-03-02,Заявка IN_PROGRESS,Передаю новий опис і high,Змінено лише обидва передані поля.,tests/test_issues.py::test_t07_partial | tests/test_lr3_ai.py::test_edit_in_progress,PASS
+AC-03-03,Незакрита заявка має опис,"Передаю description = `""""`",Очищено лише опис.,tests/test_issues.py::test_t07_partial | tests/test_lr3_ai.py::test_clear_only_description,PASS
+AC-03-04,Відомий стан незакритої заявки,Передаю коректну назву та urgent,"Відхилено все, повторне читання повертає початковий стан.",tests/test_issues.py::test_t14_invalid_patch,PASS
+AC-03-05,Заявка CLOSED,"Змінюю назву, опис або пріоритет","Конфлікт, усі поля незмінні.",tests/test_issues.py::test_closed | tests/test_lr3_ai.py::test_rename_closed,PASS
+AC-03-06,Заявка OPEN,У звичайному PATCH передаю status,"Відхилено, стан незмінний.",tests/test_issues.py::test_t14_invalid_patch,PASS
+AC-03-07,Незакрита заявка,"Передаю null для title, description або priority",Відхилено весь запит.,tests/test_issues.py::test_t07_null,PASS
+AC-03-08,Незакрита заявка,"Передаю `{}`, відсутнє тіло або null замість об'єкта",Оновлення відхилено.,tests/test_issues.py::test_t14_invalid_patch | tests/test_issues.py::test_patch_precedence | tests/test_lr3_patch.py::test_patch_without_object_preserves_existing_issue,PASS
+AC-03-09,Незакрита заявка,"Передаю нову назву разом із category, id або created_at","Увесь запит відхилено, назва незмінна.",tests/test_issues.py::test_t14_invalid_patch,PASS
+AC-04-01,OPEN,Встановлюю IN_PROGRESS,Змінено лише статус на IN_PROGRESS.,tests/test_issues.py::test_t09_t10_transitions,PASS
+AC-04-02,IN_PROGRESS,Встановлюю CLOSED,Змінено лише статус на CLOSED.,tests/test_issues.py::test_t09_t10_transitions,PASS
+AC-04-03,OPEN,Встановлюю CLOSED,"Одразу CLOSED, інші дані незмінні.",tests/test_issues.py::test_t09_t10_transitions,PASS
+AC-04-04,Будь-який з трьох станів,Повторно встановлюю поточний статус,"Успіх, усі дані незмінні.",tests/test_issues.py::test_t09_t10_transitions,PASS
+AC-04-05,IN_PROGRESS,Встановлюю OPEN,"Конфлікт, зберігається IN_PROGRESS.",tests/test_issues.py::test_t09_t10_transitions,PASS
+AC-04-06,CLOSED,Встановлюю OPEN або IN_PROGRESS,"Конфлікт, зберігається CLOSED.",tests/test_issues.py::test_t09_t10_transitions,PASS
+AC-04-07,OPEN,Встановлюю NEW,"Помилка значення, дані незмінні.",tests/test_issues.py::test_patch_precedence | tests/test_lr3_ai.py::test_unknown_status_on_open,PASS
+AC-05-01,Незакрита заявка без виконавця,Передаю assignee_id = 1,"Призначено Agent A, інші поля незмінні.",tests/test_issues.py::test_t08_assignment | tests/test_core.py::test_routes,PASS
+AC-05-02,Незакрита заявка призначена Agent A,Передаю 2,Виконавцем стає Agent B.,tests/test_issues.py::test_t08_assignment,PASS
+AC-05-03,Незакрита заявка має виконавця,Явно передаю null,"Призначення знято, інші поля незмінні.",tests/test_issues.py::test_t08_assignment,PASS
+AC-05-04,Незакрита заявка призначена Agent A,"Передаю 3, 0 або −1","Помилка, залишається Agent A.",tests/test_issues.py::test_t08_assignment | tests/test_lr3_ai.py::test_priority_and_unknown_assignee,PASS
+AC-05-05,CLOSED з Agent A,Передаю 2 або null,"Конфлікт, зберігаються Agent A і CLOSED.",tests/test_issues.py::test_closed,PASS
+AC-06-01,Є заявка і Agent A,Додаю текст від автора 1,"Збережено текст, автора, час і зв'язок із заявкою.",tests/test_comments.py::test_t11_comment,PASS
+AC-06-02,Дві заявки мають коментарі,Читаю коментарі першої,"Лише її записи від найстарішого, за однакового часу за зростанням id.",tests/test_comments.py::test_order_and_isolation,PASS
+AC-06-03,CLOSED і відомий автор,Додаю коректний коментар,"Коментар збережений, усі поля заявки незмінні.",tests/test_comments.py::test_t12_closed_restart,PASS
+AC-06-04,Після очищення 1000 символів,Додаю коментар,Коментар збережено.,tests/test_comments.py::test_t11_comment,PASS
+AC-06-05,Після очищення 0 або понад 1000 символів,Додаю коментар,"Помилка, запису немає.",tests/test_comments.py::test_t11_rejected,PASS
+AC-06-06,Текст коректний,Вказую автора 3,"Помилка автора, запису немає.",tests/test_comments.py::test_t11_rejected,PASS
+AC-06-07,Заявки немає,Додаю або читаю коментарі,"Повідомлення про відсутність заявки, запису немає.",tests/test_comments.py::test_t12_missing | tests/test_lr3_ai.py::test_missing_parent_no_comment,PASS
+AC-06-08,Заявка без коментарів,Читаю коментарі,Успішний порожній список.,tests/test_comments.py::test_t11_comment,PASS
+AC-06-09,"Текст лише з пробілів, табуляцій або переносів",Додаю коментар,"Після очищення текст порожній, запис відхилено.",tests/test_comments.py::test_t11_rejected,PASS
+AC-07-01,"Змінено пріоритет і статус, призначено виконавця, додано коментар",Перезапускаю систему з тією самою БД і читаю записи,"Ідентифікатори, усі поля і зв'язки збережені.",tests/test_issues.py::test_t13_restart | tests/test_comments.py::test_t12_closed_restart | tests/test_core.py::test_restart,PASS
+AC-07-02,Відомий початковий список,Створюю заявку з назвою з двох символів,"Помилка валідації, список незмінний.",tests/test_issues.py::test_t02_trim,PASS
+AC-07-03,Відомий початковий стан,Передаю новий опис та некоректну назву і перезапускаю систему,"Операцію відхилено, обидва поля й решта даних незмінні.",tests/test_issues.py::test_patch_atomicity,PASS
+AC-07-04,Є коректні записи,Фільтрую за INVALID або urgent,"Помилка валідації замість вибірки, записи незмінні.",tests/test_issues.py::test_invalid_filters,PASS

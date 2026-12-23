@@ -1,0 +1,117 @@
+pytest nodeid,Походження
+tests/test_comments.py::test_bad_requests,T0
+tests/test_comments.py::test_order_and_isolation,T0
+tests/test_comments.py::test_t11_comment[\u042f],T0
+tests/test_comments.py::test_t11_comment[\u0434\u0432\u0430  \u0441\u043b\u043e\u0432\u0430],T0
+tests/test_comments.py::test_t11_comment[text1],T0
+tests/test_comments.py::test_t11_rejected[fields0-string_too_short],T0
+tests/test_comments.py::test_t11_rejected[fields1-string_too_short],T0
+tests/test_comments.py::test_t11_rejected[fields2-string_too_long],T0
+tests/test_comments.py::test_t11_rejected[fields3-null_not_allowed],T0
+tests/test_comments.py::test_t11_rejected[fields4-invalid_author],T0
+tests/test_comments.py::test_t11_rejected[fields5-invalid_type],T0
+tests/test_comments.py::test_t11_rejected[fields6-invalid_type],T0
+tests/test_comments.py::test_t11_rejected[fields7-extra_forbidden],T0
+tests/test_comments.py::test_t11_rejected[fields8-extra_forbidden],T0
+tests/test_comments.py::test_t12_closed_restart,T0
+tests/test_comments.py::test_t12_missing,T0
+tests/test_core.py::test_foreign_keys,T0
+tests/test_core.py::test_restart,T0
+tests/test_core.py::test_routes[/health-body0],T0
+tests/test_core.py::test_routes[/users-body1],T0
+tests/test_core.py::test_storage_error,T0
+tests/test_issues.py::test_bad_id[+1],T0
+tests/test_issues.py::test_bad_id[-1],T0
+tests/test_issues.py::test_bad_id[0],T0
+tests/test_issues.py::test_bad_id[1.0],T0
+tests/test_issues.py::test_bad_id[abc],T0
+tests/test_issues.py::test_closed,T0
+tests/test_issues.py::test_invalid_filters[priority=-priority],T0
+tests/test_issues.py::test_invalid_filters[priority=HIGH-priority],T0
+tests/test_issues.py::test_invalid_filters[priority=low&priority=high-priority],T0
+tests/test_issues.py::test_invalid_filters[priority=null-priority],T0
+tests/test_issues.py::test_invalid_filters[status=-status],T0
+tests/test_issues.py::test_invalid_filters[status=INVALID-status],T0
+tests/test_issues.py::test_invalid_filters[status=OPEN&PRIVATE_MARKER=PRIVATE_MARKER-None],T0
+tests/test_issues.py::test_invalid_filters[status=OPEN&priority=PRIVATE_MARKER-priority],T0
+tests/test_issues.py::test_invalid_filters[status=OPEN&status=OPEN-status],T0
+tests/test_issues.py::test_invalid_filters[status=open-status],T0
+tests/test_issues.py::test_order_with_ties,T0
+tests/test_issues.py::test_patch_atomicity,T0
+tests/test_issues.py::test_patch_precedence,T0
+tests/test_issues.py::test_rejected_create[fields0-string_too_long],T0
+tests/test_issues.py::test_rejected_create[fields1-null_not_allowed],T0
+tests/test_issues.py::test_rejected_create[fields2-invalid_type],T0
+tests/test_issues.py::test_rejected_create[fields3-invalid_priority],T0
+tests/test_issues.py::test_rejected_create[fields4-invalid_priority],T0
+tests/test_issues.py::test_rejected_create[fields5-extra_forbidden],T0
+tests/test_issues.py::test_rejected_create[fields6-extra_forbidden],T0
+tests/test_issues.py::test_rejected_create[fields7-extra_forbidden],T0
+tests/test_issues.py::test_rejected_create[fields8-extra_forbidden],T0
+tests/test_issues.py::test_rejected_create[fields9-extra_forbidden],T0
+tests/test_issues.py::test_request_errors,T0
+tests/test_issues.py::test_t01_minimal,T0
+tests/test_issues.py::test_t02_trim[120-201],T0
+tests/test_issues.py::test_t02_trim[121-422],T0
+tests/test_issues.py::test_t02_trim[2-422],T0
+tests/test_issues.py::test_t02_trim[3-201],T0
+tests/test_issues.py::test_t03_read,T0
+tests/test_issues.py::test_t04_status,T0
+tests/test_issues.py::test_t05_priority,T0
+tests/test_issues.py::test_t06_intersection,T0
+tests/test_issues.py::test_t07_null[description],T0
+tests/test_issues.py::test_t07_null[priority],T0
+tests/test_issues.py::test_t07_null[title],T0
+tests/test_issues.py::test_t07_partial,T0
+tests/test_issues.py::test_t08_assignment,T0
+tests/test_issues.py::test_t09_t10_transitions[CLOSED-CLOSED-True],T0
+tests/test_issues.py::test_t09_t10_transitions[CLOSED-IN_PROGRESS-False],T0
+tests/test_issues.py::test_t09_t10_transitions[CLOSED-OPEN-False],T0
+tests/test_issues.py::test_t09_t10_transitions[IN_PROGRESS-CLOSED-True],T0
+tests/test_issues.py::test_t09_t10_transitions[IN_PROGRESS-IN_PROGRESS-True],T0
+tests/test_issues.py::test_t09_t10_transitions[IN_PROGRESS-OPEN-False],T0
+tests/test_issues.py::test_t09_t10_transitions[OPEN-CLOSED-True],T0
+tests/test_issues.py::test_t09_t10_transitions[OPEN-IN_PROGRESS-True],T0
+tests/test_issues.py::test_t09_t10_transitions[OPEN-OPEN-True],T0
+tests/test_issues.py::test_t13_restart,T0
+tests/test_issues.py::test_t14_invalid_patch[data0-empty_patch],T0
+tests/test_issues.py::test_t14_invalid_patch[data1-invalid_type],T0
+tests/test_issues.py::test_t14_invalid_patch[data2-extra_forbidden],T0
+tests/test_issues.py::test_t14_invalid_patch[data3-invalid_priority],T0
+tests/test_issues.py::test_t14_invalid_patch[data4-extra_forbidden],T0
+tests/test_issues.py::test_t14_invalid_patch[data5-extra_forbidden],T0
+tests/test_issues.py::test_t14_invalid_patch[data6-extra_forbidden],T0
+tests/test_issues.py::test_validation_privacy,T0
+tests/test_lr3_ai.py::test_clear_only_description,AI без правок
+tests/test_lr3_ai.py::test_edit_in_progress,AI без правок
+tests/test_lr3_ai.py::test_explicit_high,AI без правок
+tests/test_lr3_ai.py::test_missing_parent_no_comment,AI без правок
+tests/test_lr3_ai.py::test_priority_and_unknown_assignee,AI без правок
+tests/test_lr3_ai.py::test_rename_assigned,AI без правок
+tests/test_lr3_ai.py::test_rename_closed,AI без правок
+tests/test_lr3_ai.py::test_unknown_status_on_open,AI без правок
+tests/test_lr3_patch.py::test_patch_without_object_preserves_existing_issue[json-null],"Codex, додатковий сценарій AC-03-08"
+tests/test_lr3_patch.py::test_patch_without_object_preserves_existing_issue[no-body],"Codex, додатковий сценарій AC-03-08"
+tests/test_schemas.py::test_invalid[CommentCreate-data13],T0
+tests/test_schemas.py::test_invalid[CommentCreate-data14],T0
+tests/test_schemas.py::test_invalid[CommentCreate-data15],T0
+tests/test_schemas.py::test_invalid[IssueCreate-data0],T0
+tests/test_schemas.py::test_invalid[IssueCreate-data1],T0
+tests/test_schemas.py::test_invalid[IssueCreate-data2],T0
+tests/test_schemas.py::test_invalid[IssueCreate-data3],T0
+tests/test_schemas.py::test_invalid[IssueCreate-data4],T0
+tests/test_schemas.py::test_invalid[IssuePatch-data10],T0
+tests/test_schemas.py::test_invalid[IssuePatch-data11],T0
+tests/test_schemas.py::test_invalid[IssuePatch-data5],T0
+tests/test_schemas.py::test_invalid[IssuePatch-data6],T0
+tests/test_schemas.py::test_invalid[IssuePatch-data7],T0
+tests/test_schemas.py::test_invalid[IssuePatch-data8],T0
+tests/test_schemas.py::test_invalid[IssuePatch-data9],T0
+tests/test_schemas.py::test_invalid[IssueStatusUpdate-data12],T0
+tests/test_schemas.py::test_normalization,T0
+tests/test_schemas.py::test_omitted_and_null,T0
+tests/test_schemas.py::test_server_fields[assignee_id],T0
+tests/test_schemas.py::test_server_fields[created_at],T0
+tests/test_schemas.py::test_server_fields[id],T0
+tests/test_schemas.py::test_server_fields[other],T0
+tests/test_schemas.py::test_server_fields[status],T0

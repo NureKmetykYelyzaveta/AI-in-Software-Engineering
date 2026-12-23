@@ -1,0 +1,6 @@
+T0 ⊂ T1 (AI): 106 + 8. experiment_lr2.py поза стандартним збором.
+Підтверджено всі версії з requirements-lock.txt.
+pytest-1: 83 test.db, 83 окремих inode.
+pytest-2: 91 test.db, 91 окремих inode.
+pytest-3: 91 test.db, 91 окремих inode.
+data/app.db не створено. Фікстура db_path має область однієї перевірки, шлях tmp_path/test.db. 23 перевірки схем без БД.

@@ -1,0 +1,13 @@
+T1=4294a516ff1fb752da769b5285bfb495e178bec5
+R0=3bfde3ca64a4fb31082902ce1f0801cb27b3a6d4
+ba75a2dd8e710b033b6fb0f400ba6bbc2bdbe694
+ba75a2dd8e710b033b6fb0f400ba6bbc2bdbe694
+A	LB2/Mini-Issue-Tracker/tests/test_lr3_ai.py
+A	LB2/Mini-Issue-Tracker/tests/test_lr3_patch.py
+tests/conftest.py identical
+tests/experiment_lr2.py identical
+tests/test_comments.py identical
+tests/test_core.py identical
+tests/test_issues.py identical
+tests/test_schemas.py identical
+reports/lr3/t-ai-draft.txt: OK
