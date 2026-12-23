@@ -116,6 +116,12 @@ class IssueRoute(APIRoute):
             try:
                 return await handle(request)
             except RequestValidationError as exc:
+                if (self.endpoint is patch_issue and isinstance(exc.body, dict)
+                        and exc.body.get("priority") in ("low", "medium", "high")
+                        and any(validation_detail(e)["type"] == "invalid_assignee"
+                                for e in exc.errors())):
+                    service.update_issue(request.app.state.db_path, int(raw_id),
+                                         schemas.IssuePatch(priority=exc.body["priority"]))
                 raise HTTPException(422, detail=[
                     validation_detail(e) for e in exc.errors()
                 ]) from exc
