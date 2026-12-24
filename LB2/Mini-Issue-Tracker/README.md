@@ -151,3 +151,34 @@ git diff --check bd8f75e
 ```
 
 Використовуйте новий каталог для кожного прогону. Скрипт записує control і variants у CSV та JSONL, metrics.json і створює review.csv, якщо такого бланка ще немає. [Зафіксовані дані](reports/lr4/stage3/) та [методика й аналіз](docs/lab-04.md) стосуються 20 заявок. Категорія й Hit@2 — 95%, пріоритет — 60%, обидві мітки — 55%. Мітки mock задаються сценарієм. Час і дати створення можуть відрізнятися між запусками. Текст summary слід трактувати як недовірені дані.
+
+### ЛР4 · Агентний режим (§9)
+
+Налаштування незалежні. На екземплярі FastAPI після create_app() задайте `app.state.triage_algorithm = "agent"` або `"baseline"` (типово). Для disabled залиште `app.state.triage_provider = None`, для mock передайте екземпляр MockLLM з чергою відповідей. Дані HTTP-запиту не керують конфігурацією. Не діліть одну чергу між паралельними сценаріями.
+
+Приклад для однієї наявної заявки в локальному тесті:
+
+```python
+from app.triage import MockLLM
+
+client.app.state.triage_algorithm = "agent"
+client.app.state.triage_provider = MockLLM(
+    '{"action":"lookup_card","card_id":"C-ACCOUNT"}',
+    '{"action":"finish","suggestion":{"category":"account","priority":"medium","summary":"Потрібне уточнення прав доступу."}}',
+)
+response = client.post("/issues/1/triage")
+```
+
+Запуск із кореня застосунку в активному середовищі. Демонстрація сама створює тимчасову БД, запускає обидва алгоритми і друкує таблицю.
+
+```sh
+python -m scripts.compare_agent --out reports/lr4/agent-replay
+python -m pytest -q tests/test_agent.py tests/test_triage.py::test_agent_repeated_lookup
+python -m pytest -q
+python -m ruff check app tests scripts
+python -m bandit -r app scripts
+python -m coverage run --branch --source=app -m pytest -q
+python -m coverage report -m
+```
+
+[Схема](LB1/docs/architecture.md#agent) · [Порівняння](reports/lr4/stage4/comparison.md) · [Приклади запитів](reports/lr4/stage4/prompts.json)
