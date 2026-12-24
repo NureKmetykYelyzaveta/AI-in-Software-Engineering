@@ -94,12 +94,11 @@ def matches_priority(issue, value):
     return value is None or issue["priority"] == value
 
 
-def recommend_issue(path: Path, issue_id: int, provider: triage.TextProvider | None):
+def recommend_issue(path: Path, issue_id: int, run: triage.TriageRun):
     started = perf_counter()
     issue = get_issue(path, issue_id)
     if issue is None:
         return None
-    run = triage.TriageRun(provider)
     suggestion, error = run.recommend(issue["title"], issue["description"])
     return triage.TriageResponse(
         issue_id=issue_id,

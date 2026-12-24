@@ -219,7 +219,11 @@ def list_comments(request: Request, id: int = Path(gt=0)):
 def triage_issue(request: Request, id: int = Path(gt=0)):
     state = request.app.state
     provider = getattr(state, "triage_provider", None)
-    return require_issue(service.recommend_issue(state.db_path, id, provider))
+    algorithm = getattr(state, "triage_algorithm", "baseline")
+    factory = {"baseline": triage.TriageRun, "agent": triage.AgentRun}[algorithm]
+    run = factory(provider)
+    request.state.triage_run = run
+    return require_issue(service.recommend_issue(state.db_path, id, run))
 
 
 router.include_router(issues)
