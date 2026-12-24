@@ -4,6 +4,56 @@
 
 Локальний REST-сервіс для створення, перегляду, редагування й фільтрації заявок. Команда може змінювати статуси, призначати виконавців та додавати коментарі.
 
+## ЛР4 · Швидке відтворення для викладача
+
+[Звіт](docs/lab-04.md) · [Аудит](reports/lr4/audit.md) · [Захист](docs/lab-04-defense.md) · [Простежуваність](docs/traceability.csv)
+
+Попередній комплект до рецензії. Почніть у корені клону. Перевірено на Linux, Python 3.12.14. Для PowerShell 5.1 наведено еквівалентні команди, Windows у середовищі перевірки не було. Перший pip install потребує доступу до PyPI або локальних пакетів. Далі API, pytest, класифікатор і демонстрації працюють без мережі та ключів. Swagger UI може потребувати CDN для CSS і JS, тому без мережі використовуйте локальний /openapi.json і консольні демонстрації.
+
+### Windows PowerShell 5.1
+
+```powershell
+Set-Location .\LB2\Mini-Issue-Tracker
+py -3.12 -m venv .venv
+$py = '.\.venv\Scripts\python.exe'
+& $py -m pip install -r requirements-lock.txt
+& $py -m pip check
+& $py -m pytest -q
+& $py -m scripts.evaluate_triage --out reports/lr4/replay
+& $py -m scripts.demo_fallback
+& $py -m scripts.compare_agent --out reports/lr4/agent-replay
+& $py -m ruff check app tests scripts
+& $py -m bandit -r app scripts
+& $py -m coverage run --branch --source=app -m pytest -q
+& $py -m coverage report -m
+& $py -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+# В іншому вікні PowerShell
+Start-Process 'http://127.0.0.1:8000/docs'
+```
+
+### Linux
+
+```bash
+cd LB2/Mini-Issue-Tracker
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-lock.txt
+python -m pip check
+python -m pytest -q
+python -m scripts.evaluate_triage --out reports/lr4/replay
+python -m scripts.demo_fallback
+python -m scripts.compare_agent --out reports/lr4/agent-replay
+python -m ruff check app tests scripts
+python -m bandit -r app scripts
+python -m coverage run --branch --source=app -m pytest -q
+python -m coverage report -m
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+# В іншому терміналі з графічним сеансом
+xdg-open http://127.0.0.1:8000/docs
+```
+
+Усі подальші приклади виконуються з LB2/Mini-Issue-Tracker/. Зупинка сервера — Ctrl+C. demo_fallback показує baseline на одній заявці. compare_agent запускає обидва алгоритми й записує чотири рядки. Для повторів оберіть інше значення --out, щоб не замінити попередній повтор. Первинні матеріали зберігаються в stage3 і stage4. На контрольних даних точність пари 11/20, Macro-F1 категорій 0,9495. За синтетичним mock якість LLM не оцінюється.
+
 ### Матеріали й структура
 
 - [ЛР1 — вимоги та проєктування](LB1/docs/lab-01.md) · [вимоги](LB1/docs/requirements.md) · [архітектура](LB1/docs/architecture.md) · [API](LB1/docs/api-contract.md)
