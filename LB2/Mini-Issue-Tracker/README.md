@@ -136,3 +136,18 @@ python -m coverage report -m
 ```
 
 [Звіт ЛР4](docs/lab-04.md) · [Перевірки](reports/lr4/)
+
+### ЛР4 · Контрольний експеримент
+
+З кореня застосунку в активному середовищі з requirements-lock.txt виконайте офлайн:
+
+```sh
+python -m scripts.evaluate_triage --out reports/lr4/replay
+python -m pytest -q tests/test_evaluation.py
+python -m pytest -q
+python -m ruff check app tests scripts
+python -m bandit -r app scripts
+git diff --check bd8f75e
+```
+
+Використовуйте новий каталог для кожного прогону. Скрипт записує control і variants у CSV та JSONL, metrics.json і створює review.csv, якщо такого бланка ще немає. [Зафіксовані дані](reports/lr4/stage3/) та [методика й аналіз](docs/lab-04.md) стосуються 20 заявок. Категорія й Hit@2 — 95%, пріоритет — 60%, обидві мітки — 55%. Мітки mock задаються сценарієм. Час і дати створення можуть відрізнятися між запусками. Текст summary слід трактувати як недовірені дані.

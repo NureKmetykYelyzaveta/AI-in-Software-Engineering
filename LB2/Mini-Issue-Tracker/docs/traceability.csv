@@ -53,3 +53,6 @@ FR-08,US-08,AC-08-02,triage / POST /issues/{id}/triage,ЛР4,tests/test_triage_a
 FR-08,US-08,AC-08-03,triage / POST /issues/{id}/triage,ЛР4,tests/test_triage_api.py::test_missing,Пряме,Етап 2
 FR-08,US-08,AC-08-04,triage / POST /issues/{id}/triage,ЛР4,tests/test_triage_api.py::test_provider | tests/test_triage_api.py::test_attempts,Пряме,Етап 2
 FR-08,US-08,AC-08-05,triage / POST /issues/{id}/triage,ЛР4,tests/test_triage_api.py::test_invalid | tests/test_triage_api.py::test_bytes | tests/test_triage_api.py::test_before_parse | tests/test_triage_api.py::test_attempts | tests/test_triage_api.py::test_provider,Пряме,Етап 2
+FR-08,US-08,AC-08-01,RuleBasedClassifier та пошук,ЛР4,tests/test_evaluation.py::test_repeat_and_labels | tests/test_evaluation.py::test_metrics,Непряме,Якість і Hit@2
+FR-08,US-08,AC-08-02,POST /issues/{id}/triage,ЛР4,tests/test_evaluation.py::test_variants,Пряме,Повторні GET для TRI-03 та A1–A4
+FR-08,US-08,AC-08-05,POST /issues/{id}/triage,ЛР4,tests/test_evaluation.py::test_variants,Пряме,A2 та зайве поле execute
