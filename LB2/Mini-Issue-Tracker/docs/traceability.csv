@@ -48,3 +48,8 @@ FR-07,US-07,AC-07-01,database / GET /health; GET /users; GET /issues/{id}; GET /
 FR-07,US-07,AC-07-02,"schemas, service, database / POST /issues; PATCH /issues/{id}; GET /issues/{id}",T02,tests/test_issues.py::test_t02_trim,Пряме,
 FR-07,US-07,AC-07-03,"schemas, service, database / POST /issues; PATCH /issues/{id}; GET /issues/{id}",T07,tests/test_issues.py::test_patch_atomicity,Пряме,
 FR-07,US-07,AC-07-04,"schemas, service / GET /issues","T04, T05",tests/test_issues.py::test_invalid_filters,Пряме,
+FR-08,US-08,AC-08-01,triage / POST /issues/{id}/triage,ЛР4,tests/test_triage_api.py::test_provider | tests/test_triage_api.py::test_summary_limits | tests/test_triage.py::test_semantic_mismatch,Пряме,Етап 2
+FR-08,US-08,AC-08-02,triage / POST /issues/{id}/triage,ЛР4,tests/test_triage_api.py::test_provider | tests/test_triage_api.py::test_invalid | tests/test_triage_api.py::test_bytes | tests/test_triage.py::test_semantic_mismatch,Пряме,Етап 2
+FR-08,US-08,AC-08-03,triage / POST /issues/{id}/triage,ЛР4,tests/test_triage_api.py::test_missing,Пряме,Етап 2
+FR-08,US-08,AC-08-04,triage / POST /issues/{id}/triage,ЛР4,tests/test_triage_api.py::test_provider | tests/test_triage_api.py::test_attempts,Пряме,Етап 2
+FR-08,US-08,AC-08-05,triage / POST /issues/{id}/triage,ЛР4,tests/test_triage_api.py::test_invalid | tests/test_triage_api.py::test_bytes | tests/test_triage_api.py::test_before_parse | tests/test_triage_api.py::test_attempts | tests/test_triage_api.py::test_provider,Пряме,Етап 2

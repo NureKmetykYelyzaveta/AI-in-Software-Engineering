@@ -1,0 +1,12 @@
+Name              Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------
+app/__init__.py       0      0      0      0   100%
+app/database.py      47      0      0      0   100%
+app/main.py          19      0      0      0   100%
+app/routes.py       111      1     42      0    99%   199
+app/schemas.py       53      0      2      0   100%
+app/service.py       64      2     26      2    96%   48, 76
+app/triage.py       111      1     18      1    98%   84
+-------------------------------------------------------------
+TOTAL               405      4     88      3    99%
+{'covered_lines': 401, 'num_statements': 405, 'percent_covered': 98.58012170385396, 'percent_covered_display': '99', 'missing_lines': 4, 'excluded_lines': 3, 'percent_statements_covered': 99.01234567901234, 'percent_statements_covered_display': '99', 'num_branches': 88, 'num_partial_branches': 3, 'covered_branches': 85, 'missing_branches': 3, 'percent_branches_covered': 96.5909090909091, 'percent_branches_covered_display': '97'}

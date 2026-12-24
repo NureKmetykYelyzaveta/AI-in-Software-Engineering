@@ -84,7 +84,7 @@ curl 'http://127.0.0.1:8000/issues?status=OPEN&priority=high'
 
 ## ЛР4 · Локальна рекомендація
 
-[FR-08](LB1/docs/requirements.md#fr08) допомагає людині оцінити заявку. [Маршрут](LB1/docs/api-contract.md#triage) поки специфіковано. Модуль app/triage.py працює без БД, мережі й ключів.
+[FR-08](LB1/docs/requirements.md#fr08) допомагає людині оцінити заявку. [Маршрут](LB1/docs/api-contract.md#triage) реалізовано. Модуль app/triage.py працює без БД, мережі й ключів.
 
 Класифікатор читає лише title та description. Для кожного слова без урахування регістру зараховується один бал кожній картці зі збігом початку слова. Класифікатор обирає перший збіг у порядку account (вхід та права, навіть через API), backend (сервер і збереження), frontend (інтерфейс), other (документація або невідомий компонент). Пошук окремо сортує за спаданням балів, за рівності використовує той самий порядок. Бере до двох додатних результатів або лише C-OTHER. Prompt містить правила, ID й тексти карток та окремий JSON з недовіреними даними.
 
@@ -97,3 +97,42 @@ python -m pytest -q tests/test_triage.py
 python -m pytest -q
 python -m ruff check app tests
 ```
+
+### POST /issues/{id}/triage
+
+Запустіть `python -m uvicorn app.main:app --host 127.0.0.1 --port 8000`. На порожній базі перша заявка матиме ID 1. Для наявної бази підставте ID з відповіді POST.
+
+```sh
+curl -X POST http://127.0.0.1:8000/issues -H 'Content-Type: application/json' -d '{"title":"API та кнопка","description":"Сервер працює частково."}'
+curl -X POST http://127.0.0.1:8000/issues/1/triage
+```
+
+Приклад HTTP 200 з локального тесту. Час залежить від запуску.
+
+```json
+{
+  "issue_id": 1,
+  "suggestion": {
+    "category": "backend",
+    "priority": "medium",
+    "summary": "Сервер працює частково."
+  },
+  "source": "rule_based",
+  "fallback_used": true,
+  "error_code": "disabled",
+  "needs_review": true,
+  "retrieved_card_ids": [],
+  "latency_ms": 3.4523369999988063
+}
+```
+
+Без провайдера (disabled) правила спрацьовують одразу. Щоб відтворити mock, задайте в тесті `client.app.state.triage_provider = MockLLM(raw)` з app.triage. Черга приймає рядки JSON, TimeoutError() та ConnectionError(). Одна спроба без повторів. Перевищення 4096 байтів UTF-8 перевіряється до розбору, помилка формату дає invalid_output. Тайм-аут і недоступність дають timeout та unavailable. Резервна порада зберігає HTTP 200. Для невідомого ID отримуємо 404 без викликів. Валідні хибні мітки залишаються в результаті mock. Перед будь-яким PATCH перевірте зміст поради.
+
+```sh
+python -m pytest -q tests/test_triage_api.py tests/test_triage.py::test_semantic_mismatch
+python -m bandit -r app
+python -m coverage run --branch --source=app -m pytest -q
+python -m coverage report -m
+```
+
+[Звіт ЛР4](docs/lab-04.md) · [Перевірки](reports/lr4/)

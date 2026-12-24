@@ -1,0 +1,34 @@
+diff --git a/LB2/Mini-Issue-Tracker/tests/test_triage.py b/LB2/Mini-Issue-Tracker/tests/test_triage.py
+index 28479b6..e51a088 100644
+--- a/LB2/Mini-Issue-Tracker/tests/test_triage.py
++++ b/LB2/Mini-Issue-Tracker/tests/test_triage.py
+@@ -99,3 +99,29 @@ def test_prompt():
+         "summary",
+     ):
+         assert term in prompt
++
++
++def test_semantic_mismatch(client):
++    from app.triage import MockLLM
++
++    # TRI-03: cosmetic issue, frontend/low. Deliberately wrong labels.
++    description = "Колір рамки кнопки відрізняється від макета. Кнопка та всі інші функції працюють."
++    issue = {"title": "Навчальна заявка", "description": description, "priority": "low"}
++    assert client.post("/issues", json=issue).status_code == 201
++    path = "/issues/1"
++    comments = path + "/comments"
++    assert client.post(comments, json={"author_id": 1, "text": "Перевірено"}).status_code == 201
++    before = client.get(path).json(), client.get(comments).json()
++    assert before[0]["priority"] == "low" and len(before[1]) == 1
++    wrong = {"category": "account", "priority": "high", "summary": "Колір рамки відрізняється."}
++    mock = MockLLM(json.dumps(wrong))
++    client.app.state.triage_provider = mock
++    response = client.post(path + "/triage")
++    assert response.status_code == 200
++    result = response.json()
++    assert result["suggestion"] == wrong
++    assert result["source"] == "mock" and result["fallback_used"] is False
++    assert result["error_code"] is None and result["needs_review"] is True
++    assert len(mock.prompts) == 1
++    assert all(key not in mock.prompts[0] for key in ("TRI-03", "expected_category", "expected_priority"))
++    assert (client.get(path).json(), client.get(comments).json()) == before

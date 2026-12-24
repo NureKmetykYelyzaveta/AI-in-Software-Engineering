@@ -1,0 +1,14 @@
+{
+  "issue_id": 1,
+  "suggestion": {
+    "category": "backend",
+    "priority": "medium",
+    "summary": "Сервер працює частково."
+  },
+  "source": "rule_based",
+  "fallback_used": true,
+  "error_code": "disabled",
+  "needs_review": true,
+  "retrieved_card_ids": [],
+  "latency_ms": 3.4523369999988063
+}
