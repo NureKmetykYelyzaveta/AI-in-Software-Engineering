@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, Path, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.routing import APIRoute
 
-from app import database, schemas, service
+from app import database, schemas, service, triage
 
 router = APIRouter(
     responses={
@@ -106,6 +106,11 @@ class IssueRoute(APIRoute):
                     "type": "invalid_issue_id", "loc": ["path", "id"],
                     "msg": MESSAGES["invalid_issue_id"],
                 }])
+            if self.endpoint is triage_issue and await request.body():
+                raise HTTPException(422, detail=[{
+                    "type": "extra_forbidden", "loc": ["body"],
+                    "msg": "Запит рекомендації не приймає тіла.",
+                }])
             if request.method in ("POST", "PATCH"):
                 media = request.headers.get("content-type", "").split(";")[0]
                 if media.strip().lower() != "application/json" and await request.body():
@@ -204,6 +209,17 @@ def create_comment(request: Request, data: schemas.CommentCreate, id: int = Path
 )
 def list_comments(request: Request, id: int = Path(gt=0)):
     return require_issue(service.list_comments(request.app.state.db_path, id))
+
+
+@issues.post(
+    "/issues/{id}/triage",
+    response_model=triage.TriageResponse,
+    responses={404: {"model": schemas.ErrorResponse}},
+)
+def triage_issue(request: Request, id: int = Path(gt=0)):
+    state = request.app.state
+    provider = getattr(state, "triage_provider", None)
+    return require_issue(service.recommend_issue(state.db_path, id, provider))
 
 
 router.include_router(issues)
