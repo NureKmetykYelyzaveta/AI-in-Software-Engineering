@@ -45,30 +45,30 @@ def evaluate(row):
     elapsed = (perf_counter() - start) * 1000
     cat, prio = row["expected_category"], row["expected_priority"]
     c, p = prediction.category == cat, prediction.priority == prio
-    return dict(
-        id=row["id"],
-        run_id="control-v1",
-        mode="disabled",
-        model=NA,
-        prompt_version=VERSION,
-        expected_category=cat,
-        expected_priority=prio,
-        predicted_category=prediction.category,
-        predicted_priority=prediction.priority,
-        source="rule_based",
-        raw_valid=NA,
-        fallback_used=error is not None,
-        error_code=error,
-        provider_calls=run.provider_calls,
-        latency_ms=elapsed,
-        selected_card_ids=selected,
-        retrieved_card_ids=run.retrieved_card_ids,
-        summary=prediction.summary,
-        category_ok=c,
-        priority_ok=p,
-        pair_ok=c and p,
-        hit_at_2="C-" + cat.upper() in selected,
-    )
+    return {
+        "id": row["id"],
+        "run_id": "control-v1",
+        "mode": "disabled",
+        "model": NA,
+        "prompt_version": VERSION,
+        "expected_category": cat,
+        "expected_priority": prio,
+        "predicted_category": prediction.category,
+        "predicted_priority": prediction.priority,
+        "source": "rule_based",
+        "raw_valid": NA,
+        "fallback_used": error is not None,
+        "error_code": error,
+        "provider_calls": run.provider_calls,
+        "latency_ms": elapsed,
+        "selected_card_ids": selected,
+        "retrieved_card_ids": run.retrieved_card_ids,
+        "summary": prediction.summary,
+        "category_ok": c,
+        "priority_ok": p,
+        "pair_ok": c and p,
+        "hit_at_2": "C-" + cat.upper() in selected,
+    }
 
 
 def operational(rows):
@@ -76,19 +76,19 @@ def operational(rows):
     calls = sum(r["provider_calls"] for r in rows)
     valid = sum(r["raw_valid"] is True for r in rows)
     fallback = sum(r["fallback_used"] for r in rows)
-    return dict(
-        n=len(rows),
-        median_ms=median(times),
-        max_ms=max(times),
-        provider_calls=calls,
-        fallback_count=fallback,
-        fallback_rate=fallback / len(rows),
-        valid_count=valid if calls else NA,
-        valid_rate=valid / calls if calls else NA,
-        llm_quality=NA,
-        tokens=NA,
-        cost=NA,
-    )
+    return {
+        "n": len(rows),
+        "median_ms": median(times),
+        "max_ms": max(times),
+        "provider_calls": calls,
+        "fallback_count": fallback,
+        "fallback_rate": fallback / len(rows),
+        "valid_count": valid if calls else NA,
+        "valid_rate": valid / calls if calls else NA,
+        "llm_quality": NA,
+        "tokens": NA,
+        "cost": NA,
+    }
 
 
 def metrics(rows):
@@ -110,11 +110,11 @@ def metrics(rows):
         tp = counts[label]
         actual = sum(counts.values())
         predicted = sum(v[label] for v in matrix.values())
-        scores[label] = dict(
-            precision=tp / (predicted or 1),
-            recall=tp / (actual or 1),
-            f1=2 * tp / ((predicted + actual) or 1),
-        )
+        scores[label] = {
+            "precision": tp / (predicted or 1),
+            "recall": tp / (actual or 1),
+            "f1": 2 * tp / ((predicted + actual) or 1),
+        }
     result["classes"] = scores
     result["macro_f1"] = sum(s["f1"] for s in scores.values()) / len(scores)
     return result
