@@ -1,0 +1,2 @@
+control 20 identical except excluded latency and snapshots
+variants 10 identical except excluded latency and snapshots

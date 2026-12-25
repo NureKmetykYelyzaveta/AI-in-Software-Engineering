@@ -1,7 +1,8 @@
 from datetime import UTC, datetime
 from pathlib import Path
+from time import perf_counter
 
-from app import database, schemas
+from app import database, schemas, triage
 
 
 def create_issue(path: Path, data: schemas.IssueCreate):
@@ -91,3 +92,21 @@ def matches_status(issue, value):
 
 def matches_priority(issue, value):
     return value is None or issue["priority"] == value
+
+
+def recommend_issue(path: Path, issue_id: int, run: triage.TriageRun):
+    started = perf_counter()
+    issue = get_issue(path, issue_id)
+    if issue is None:
+        return None
+    suggestion, error = run.recommend(issue["title"], issue["description"])
+    return triage.TriageResponse(
+        issue_id=issue_id,
+        suggestion=suggestion,
+        source="rule_based" if error else "mock",
+        fallback_used=error is not None,
+        error_code=error,
+        needs_review=True,
+        retrieved_card_ids=run.retrieved_card_ids,
+        latency_ms=(perf_counter() - started) * 1000,
+    )

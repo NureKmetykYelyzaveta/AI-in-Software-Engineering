@@ -8,3 +8,10 @@
 | B · редагування й статус | FR-03–05, FR-07, API-06–07, DEC-18, TR-01–09 | service.py, routes.py, database.py, за потреби schemas.py. test_issues.py, T07–10, T14. Частковий PATCH, призначення, атомарність, матриця переходів. |
 | C · коментарі | FR-06, AC-07-01, API-08–09 | routes.py, service.py, database.py. test_comments.py, T11–12. Автор, текст, порядок та збереження після перезапуску. |
 | D · фільтри | FR-02, AC-07-04, API-04 | routes.py, service.py. test_issues.py, T04–06. Перетин умов, стабільний порядок та помилки query. |
+
+## Рекомендація FR-08
+
+[US-08, AC-08-01–05](../../../../LB1/docs/requirements.md#fr08) · [POST /issues/{id}/triage](../../../../LB1/docs/api-contract.md#triage) без тіла.
+Межі зрізу — app/triage.py, data/category_cards.json, tests/test_triage.py, за завданням інтеграції також app/routes.py та app/service.py. Для окремої задачі тестування провайдера змінюй лише tests/test_triage.py.
+Не змінюй FR-01–07, T1 чи БД. Не редагуй автоматично заявку або коментарі. Класифікатор, пошук та провайдер не отримують ID прикладів чи еталонних міток.
+Перевір diff, цільові тести, повний pytest і Ruff автономно без мережі й ключів. При інтеграції перевір 404 і disabled без викликів, 200, метадані, межу UTF-8, хибні мітки, fallback та незмінність обох ресурсів повторними GET у тимчасовій БД.

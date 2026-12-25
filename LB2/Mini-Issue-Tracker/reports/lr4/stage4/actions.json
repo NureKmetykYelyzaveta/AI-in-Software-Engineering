@@ -1,0 +1,41 @@
+[
+  {
+    "run_id": "TRI-03-baseline",
+    "actions": [],
+    "retrieved_card_ids": [
+      "C-FRONTEND"
+    ],
+    "provider_calls": 1,
+    "error_code": null
+  },
+  {
+    "run_id": "TRI-03-agent",
+    "actions": [
+      "finish"
+    ],
+    "retrieved_card_ids": [],
+    "provider_calls": 1,
+    "error_code": null
+  },
+  {
+    "run_id": "TRI-13-baseline",
+    "actions": [],
+    "retrieved_card_ids": [
+      "C-ACCOUNT"
+    ],
+    "provider_calls": 1,
+    "error_code": null
+  },
+  {
+    "run_id": "TRI-13-agent",
+    "actions": [
+      "lookup_card",
+      "finish"
+    ],
+    "retrieved_card_ids": [
+      "C-ACCOUNT"
+    ],
+    "provider_calls": 2,
+    "error_code": null
+  }
+]

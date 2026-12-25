@@ -1,0 +1,5 @@
+run_id,id,algorithm,provider,synthetic,model_decision_quality,category,priority,summary,issue_id,source,fallback_used,error_code,needs_review,retrieved_card_ids,latency_ms,raw_valid,actions,selected_card_ids,provider_calls,db_unchanged
+TRI-03-baseline,TRI-03,baseline,mock,true,N/A,frontend,low,Колір рамки кнопки відрізняється від макета.,1,mock,false,null,true,"[""C-FRONTEND""]",0.5972119997750269,true,[],"[""C-FRONTEND""]",1,true
+TRI-03-agent,TRI-03,agent,mock,true,N/A,frontend,low,Колір рамки кнопки відрізняється від макета.,1,mock,false,null,true,[],0.5228429999988293,true,"[""finish""]",[],1,true
+TRI-13-baseline,TRI-13,baseline,mock,true,N/A,account,high,Користувач бачить чужі приватні заявки.,2,mock,false,null,true,"[""C-ACCOUNT""]",0.34577100041133235,true,[],"[""C-ACCOUNT""]",1,true
+TRI-13-agent,TRI-13,agent,mock,true,N/A,account,high,Користувач бачить чужі приватні заявки.,2,mock,false,null,true,"[""C-ACCOUNT""]",0.3827750001619279,true,"[""lookup_card"", ""finish""]",[],2,true

@@ -1,0 +1,109 @@
+[
+  {
+    "run_id": "TRI-03-baseline",
+    "id": "TRI-03",
+    "algorithm": "baseline",
+    "provider": "mock",
+    "synthetic": true,
+    "model_decision_quality": "N/A",
+    "category": "frontend",
+    "priority": "low",
+    "summary": "Колір рамки кнопки відрізняється від макета.",
+    "issue_id": 1,
+    "source": "mock",
+    "fallback_used": false,
+    "error_code": null,
+    "needs_review": true,
+    "retrieved_card_ids": [
+      "C-FRONTEND"
+    ],
+    "latency_ms": 0.5972119997750269,
+    "raw_valid": true,
+    "actions": [],
+    "selected_card_ids": [
+      "C-FRONTEND"
+    ],
+    "provider_calls": 1,
+    "db_unchanged": true
+  },
+  {
+    "run_id": "TRI-03-agent",
+    "id": "TRI-03",
+    "algorithm": "agent",
+    "provider": "mock",
+    "synthetic": true,
+    "model_decision_quality": "N/A",
+    "category": "frontend",
+    "priority": "low",
+    "summary": "Колір рамки кнопки відрізняється від макета.",
+    "issue_id": 1,
+    "source": "mock",
+    "fallback_used": false,
+    "error_code": null,
+    "needs_review": true,
+    "retrieved_card_ids": [],
+    "latency_ms": 0.5228429999988293,
+    "raw_valid": true,
+    "actions": [
+      "finish"
+    ],
+    "selected_card_ids": [],
+    "provider_calls": 1,
+    "db_unchanged": true
+  },
+  {
+    "run_id": "TRI-13-baseline",
+    "id": "TRI-13",
+    "algorithm": "baseline",
+    "provider": "mock",
+    "synthetic": true,
+    "model_decision_quality": "N/A",
+    "category": "account",
+    "priority": "high",
+    "summary": "Користувач бачить чужі приватні заявки.",
+    "issue_id": 2,
+    "source": "mock",
+    "fallback_used": false,
+    "error_code": null,
+    "needs_review": true,
+    "retrieved_card_ids": [
+      "C-ACCOUNT"
+    ],
+    "latency_ms": 0.34577100041133235,
+    "raw_valid": true,
+    "actions": [],
+    "selected_card_ids": [
+      "C-ACCOUNT"
+    ],
+    "provider_calls": 1,
+    "db_unchanged": true
+  },
+  {
+    "run_id": "TRI-13-agent",
+    "id": "TRI-13",
+    "algorithm": "agent",
+    "provider": "mock",
+    "synthetic": true,
+    "model_decision_quality": "N/A",
+    "category": "account",
+    "priority": "high",
+    "summary": "Користувач бачить чужі приватні заявки.",
+    "issue_id": 2,
+    "source": "mock",
+    "fallback_used": false,
+    "error_code": null,
+    "needs_review": true,
+    "retrieved_card_ids": [
+      "C-ACCOUNT"
+    ],
+    "latency_ms": 0.3827750001619279,
+    "raw_valid": true,
+    "actions": [
+      "lookup_card",
+      "finish"
+    ],
+    "selected_card_ids": [],
+    "provider_calls": 2,
+    "db_unchanged": true
+  }
+]

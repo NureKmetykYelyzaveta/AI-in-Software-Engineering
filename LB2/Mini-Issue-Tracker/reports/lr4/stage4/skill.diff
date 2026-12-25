@@ -1,0 +1,32 @@
+diff --git a/LB2/Mini-Issue-Tracker/tests/test_triage.py b/LB2/Mini-Issue-Tracker/tests/test_triage.py
+index e51a088..b03658f 100644
+--- a/LB2/Mini-Issue-Tracker/tests/test_triage.py
++++ b/LB2/Mini-Issue-Tracker/tests/test_triage.py
+@@ -125,3 +125,27 @@ def test_semantic_mismatch(client):
+     assert len(mock.prompts) == 1
+     assert all(key not in mock.prompts[0] for key in ("TRI-03", "expected_category", "expected_priority"))
+     assert (client.get(path).json(), client.get(comments).json()) == before
++
++
++def test_agent_repeated_lookup(client):
++    from app.triage import MockLLM
++
++    lookup = '{"action":"lookup_card","card_id":"C-ACCOUNT"}'
++    mock = MockLLM(lookup, lookup)
++    client.app.state.triage_algorithm = "agent"
++    client.app.state.triage_provider = mock
++    path = "/issues/1"
++    comments = path + "/comments"
++    assert client.post("/issues", json={"title": "Пароль"}).status_code == 201
++    assert client.post(comments, json={"author_id": 1, "text": "Стан"}).status_code == 201
++    before = client.get(path).json(), client.get(comments).json()
++    assert before[0]["id"] == 1 and len(before[1]) == 1
++    response = client.post(path + "/triage")
++    assert response.status_code == 200
++    body = response.json()
++    assert body["source"] == "rule_based" and body["fallback_used"] is True
++    assert body["error_code"] == "invalid_output" and body["needs_review"] is True
++    assert body["retrieved_card_ids"] == ["C-ACCOUNT"]
++    assert body["suggestion"] == classify("Пароль", "").model_dump()
++    assert len(mock.prompts) == 2
++    assert (client.get(path).json(), client.get(comments).json()) == before
